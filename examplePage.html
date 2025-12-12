@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header, footer {
+        flex: 0 0 auto;
+        padding: 0.5rem;
+      }
+
+      main {
+        flex: 1 1 0;
+        overflow: auto;
+        padding: 1rem;
+      }
+
+      img {
+        max-width: 15rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        Playwright accessibility test
+        <a href="https://playwright.dev/docs/accessibility-testing">How to run automated tests with axe?</a>
+        <a href="https://playwright.dev/docs/aria-snapshots">How to test with accessibility tree snpashot?</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Welcome to testing accessibility with playwright</h1>
+      <form id="validForm" aria-labelledby="form1Title">
+        <h2 id="form1Title">Valid form</h2>
+        <div>
+          <label for="field1">Field 1</label>
+          <input type="text" id="field1" />
+        </div>
+        <div>
+          <label for="field2">Field 2</label>
+          <input type="number" id="field2" />
+        </div>
+        <button type="submit">Submit form</button>
+      </form>
+
+      <form id="invalidForm">
+        <h2 id="form2Title">Invalid form</h2>
+        <div>
+          <label>Field without proper labeling</label>
+          <input type="text" id="field3" />
+        </div>
+        <div>
+          <label for="field4">Field 4</label>
+          <input type="number" id="field4" />
+        </div>
+        <button type="submit">Submit form</button>
+      </form>
+
+      <h4>Invalid title, I should be h3 not h4</h4>
+
+      <div>
+        This images, representing a cousin of Porto, does not have an alt at all
+
+        <img src="https://images.squarespace-cdn.com/content/v1/607f89e638219e13eee71b1e/1684821560422-SD5V37BAG28BURTLIXUQ/michael-sum-LEpfefQf4rU-unsplash.jpg" />
+      </div>
+      <div>
+        The following image has an alt text
+        <img src="https://i.natgeofe.com/n/548467d8-c5f1-4551-9f58-6817a8d2c45e/NationalGeographic_2572187_16x9.jpg?w=1200" alt="a kitty looking like Lili" />
+      </div>
+      <div>
+        The following image is considered decorative and so should have an empty text, this is the picture of a cat looking like Zuca
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Cat_November_2010-1a.jpg" alt="" />
+      </div>
+    </main>
+    <footer>
+      Example page
+    </footer>
+  </body>
+</html>

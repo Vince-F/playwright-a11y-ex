@@ -1,0 +1,24 @@
+{
+  "name": "playwright-example",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "serve": "http-server",
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui",
+    "test:report": "npx playwright show-report",
+    "test:updateSnapshot": "npx playwright test --update-snapshots --update-source-method=3way"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.1"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "http-server": "^14.1.1"
+  }
+}
